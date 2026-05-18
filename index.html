@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoAdmin | Dashboard de ventas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegacion principal">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">N</span>
+        <span class="brand__text">NexoAdmin</span>
+      </div>
+
+      <nav class="nav-menu" aria-label="Secciones administrativas">
+        <a class="nav-menu__link is-active" href="#resumen" aria-current="page">
+          <span aria-hidden="true">⌂</span>
+          <span>Resumen</span>
+        </a>
+        <a class="nav-menu__link" href="#pedidos">
+          <span aria-hidden="true">▣</span>
+          <span>Pedidos</span>
+        </a>
+        <a class="nav-menu__link" href="#clientes">
+          <span aria-hidden="true">◎</span>
+          <span>Clientes</span>
+        </a>
+        <a class="nav-menu__link" href="#inventario">
+          <span aria-hidden="true">◫</span>
+          <span>Inventario</span>
+        </a>
+        <a class="nav-menu__link" href="#analitica">
+          <span aria-hidden="true">◍</span>
+          <span>Analitica</span>
+        </a>
+      </nav>
+
+      <section class="sidebar-card" aria-labelledby="meta-title">
+        <p class="eyebrow" id="meta-title">Meta mensual</p>
+        <strong>$92,400</strong>
+        <span>78% completado</span>
+        <div class="progress" aria-label="Progreso de meta mensual al 78 por ciento">
+          <span style="width: 78%"></span>
+        </div>
+      </section>
+    </aside>
+
+    <header class="topbar" role="banner">
+      <button class="icon-button" id="sidebarToggle" type="button" aria-label="Contraer o expandir menu lateral" aria-controls="sidebar" aria-expanded="true">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div>
+        <p class="eyebrow">Panel administrativo</p>
+        <h1>Control de ventas e inventario</h1>
+      </div>
+      <form class="search" role="search" aria-label="Buscar en el dashboard">
+        <label class="sr-only" for="searchInput">Buscar pedidos, productos o clientes</label>
+        <input id="searchInput" type="search" placeholder="Buscar pedidos o clientes">
+      </form>
+      <button class="profile-button" type="button" aria-label="Abrir perfil de administradora">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&q=80" alt="Retrato de la administradora del sistema">
+        <span>Admin</span>
+      </button>
+    </header>
+
+    <main class="main-content" id="resumen" role="main">
+      <section class="summary-grid" aria-label="Indicadores principales">
+        <article class="metric-card metric-card--green" tabindex="0">
+          <div class="metric-card__top">
+            <span>Ingresos</span>
+            <strong>+12.8%</strong>
+          </div>
+          <p>$58,240</p>
+          <small>Comparado con el mes anterior</small>
+        </article>
+        <article class="metric-card metric-card--blue" tabindex="0">
+          <div class="metric-card__top">
+            <span>Ordenes</span>
+            <strong>+8.3%</strong>
+          </div>
+          <p>1,284</p>
+          <small>184 ordenes en revision</small>
+        </article>
+        <article class="metric-card metric-card--coral" tabindex="0">
+          <div class="metric-card__top">
+            <span>Stock critico</span>
+            <strong>24</strong>
+          </div>
+          <p>Productos</p>
+          <small>Requieren reposicion esta semana</small>
+        </article>
+        <article class="metric-card metric-card--ink" tabindex="0">
+          <div class="metric-card__top">
+            <span>Satisfaccion</span>
+            <strong>4.8/5</strong>
+          </div>
+          <p>92%</p>
+          <small>Encuestas respondidas por clientes</small>
+        </article>
+      </section>
+
+      <section class="content-grid" aria-label="Analitica y operaciones">
+        <article class="panel chart-panel" id="analitica" aria-labelledby="ventas-title">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Analitica</p>
+              <h2 id="ventas-title">Ventas por canal</h2>
+            </div>
+            <button class="text-button" type="button">Exportar</button>
+          </div>
+          <div class="bar-chart" role="img" aria-label="Grafico de barras: tienda online 86 por ciento, retail 62 por ciento, mayoristas 48 por ciento, marketplaces 74 por ciento">
+            <div class="bar-chart__row">
+              <span>Online</span>
+              <div><span style="width: 86%"></span></div>
+              <strong>86%</strong>
+            </div>
+            <div class="bar-chart__row">
+              <span>Retail</span>
+              <div><span style="width: 62%"></span></div>
+              <strong>62%</strong>
+            </div>
+            <div class="bar-chart__row">
+              <span>Mayoristas</span>
+              <div><span style="width: 48%"></span></div>
+              <strong>48%</strong>
+            </div>
+            <div class="bar-chart__row">
+              <span>Market</span>
+              <div><span style="width: 74%"></span></div>
+              <strong>74%</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel activity-panel" aria-labelledby="actividad-title">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Actividad</p>
+              <h2 id="actividad-title">Alertas recientes</h2>
+            </div>
+          </div>
+          <ul class="activity-list">
+            <li>
+              <span class="status-dot status-dot--green" aria-hidden="true"></span>
+              <div><strong>Pedido #NX-2048 aprobado</strong><small>Hace 12 min</small></div>
+            </li>
+            <li>
+              <span class="status-dot status-dot--coral" aria-hidden="true"></span>
+              <div><strong>Inventario bajo en audifonos</strong><small>Hace 34 min</small></div>
+            </li>
+            <li>
+              <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+              <div><strong>Nuevo cliente empresarial</strong><small>Hace 1 h</small></div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel table-panel" id="pedidos" aria-labelledby="orders-title">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Operaciones</p>
+            <h2 id="orders-title">Pedidos recientes</h2>
+          </div>
+          <div class="segmented-control" aria-label="Filtrar pedidos">
+            <button type="button" class="is-selected">Todos</button>
+            <button type="button">Pendientes</button>
+            <button type="button">Completados</button>
+          </div>
+        </div>
+
+        <div class="data-table" role="table" aria-label="Tabla de pedidos recientes">
+          <div class="data-table__row data-table__head" role="row">
+            <span role="columnheader">Pedido</span>
+            <span role="columnheader">Cliente</span>
+            <span role="columnheader">Categoria</span>
+            <span role="columnheader">Total</span>
+            <span role="columnheader">Estado</span>
+          </div>
+          <div class="data-table__row" role="row">
+            <span role="cell">#NX-2048</span>
+            <span role="cell">Luna Market</span>
+            <span role="cell">Electronica</span>
+            <span role="cell">$3,420</span>
+            <span role="cell"><mark class="badge badge--green">Completado</mark></span>
+          </div>
+          <div class="data-table__row" role="row">
+            <span role="cell">#NX-2047</span>
+            <span role="cell">Carlos Rivera</span>
+            <span role="cell">Accesorios</span>
+            <span role="cell">$890</span>
+            <span role="cell"><mark class="badge badge--amber">Pendiente</mark></span>
+          </div>
+          <div class="data-table__row" role="row">
+            <span role="cell">#NX-2046</span>
+            <span role="cell">North Studio</span>
+            <span role="cell">Mobiliario</span>
+            <span role="cell">$7,150</span>
+            <span role="cell"><mark class="badge badge--blue">En ruta</mark></span>
+          </div>
+          <div class="data-table__row" role="row">
+            <span role="cell">#NX-2045</span>
+            <span role="cell">Ana Soto</span>
+            <span role="cell">Software</span>
+            <span role="cell">$1,260</span>
+            <span role="cell"><mark class="badge badge--green">Completado</mark></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <span>NexoAdmin Dashboard</span>
+      <span>Actualizado: mayo 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    const shell = document.querySelector("#dashboardShell");
+    const toggle = document.querySelector("#sidebarToggle");
+
+    toggle.addEventListener("click", () => {
+      const isCollapsed = shell.classList.toggle("is-collapsed");
+      toggle.setAttribute("aria-expanded", String(!isCollapsed));
+    });
+  </script>
+</body>
+</html>
